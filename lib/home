@@ -1,0 +1,111 @@
+// NEW: Top 10 on IMDb This Week
+          _buildSection(
+            title: 'Top 10 Movies',
+            child: Consumer<MovieProvider>(
+              builder: (context, movieProvider, child) {
+                if (movieProvider.isLoadingTopTen) {
+                  return const SizedBox(
+                    height: 250,
+                    child: Center(child: CircularProgressIndicator()),
+                  );
+                }
+
+                if (movieProvider.topTenMovies.isEmpty) {
+                  return const SizedBox(
+                    height: 250,
+                    child: Center(child: Text('No top 10 movies')),
+                  );
+                }
+
+                return SizedBox(
+                  height: 250,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    itemCount: movieProvider.topTenMovies.length,
+                    itemBuilder: (context, index) {
+                      return MovieCard(
+                        movie: movieProvider.topTenMovies[index],
+                      );
+                    },
+                  ),
+                );
+              },
+            ),
+          ),
+
+          const SizedBox(height: 20),
+
+          _buildSection(
+            title: 'Latest Movies',
+            child: Consumer<MovieProvider>(
+              builder: (context, movieProvider, child) {
+                if (movieProvider.isLoadingLatestMovies) {
+                  return const SizedBox(
+                    height: 250,
+                    child: Center(child: CircularProgressIndicator()),
+                  );
+                }
+
+                if (movieProvider.latestMovies.isEmpty) {
+                  return const SizedBox(
+                    height: 250,
+                    child: Center(child: Text('No popular movies')),
+                  );
+                }
+
+                return SizedBox(
+                  height: 250,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    itemCount: movieProvider.latestMovies.length,
+                    itemBuilder: (context, index) {
+                      return MovieCard(
+                        movie: movieProvider.latestMovies[index],
+                      );
+                    },
+                  ),
+                );
+              },
+            ),
+          ),
+
+          const SizedBox(height: 20),
+
+          _buildSection(
+            title: 'Latest Tv Shows',
+            child: Consumer<MovieProvider>(
+              builder: (context, movieProvider, child) {
+                if (movieProvider.isLoadingLatestTvShows) {
+                  return const SizedBox(
+                    height: 250,
+                    child: Center(child: CircularProgressIndicator()),
+                  );
+                }
+
+                if (movieProvider.latestTvShows.isEmpty) {
+                  return const SizedBox(
+                    height: 250,
+                    child: Center(child: Text('No popular movies')),
+                  );
+                }
+
+                return SizedBox(
+                  height: 250,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    itemCount: movieProvider.latestTvShows.length,
+                    itemBuilder: (context, index) {
+                      return MovieCard(
+                        movie: movieProvider.latestTvShows[index],
+                      );
+                    },
+                  ),
+                );
+              },
+            ),
+          ),
+
+          const SizedBox(height: 20),
